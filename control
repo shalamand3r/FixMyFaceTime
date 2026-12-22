@@ -1,8 +1,8 @@
 Package: com.shalamand3r.fixmyfacetime
 Name: FixMyFaceTime
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm64
-Depends: ellekit | mobilesubstrate (>= 0.9.5000), firmware (>= 17.0)
+Depends: ellekit | mobilesubstrate (>= 0.9.5000), firmware (>= 17.0), firmware (<< 18.0)
 Description: Fix Group FaceTime and SharePlay on iOS 17.0+
 Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/fixmyfacetime.png?raw=true
 SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/fixmyfacetime.json
