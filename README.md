@@ -1,13 +1,13 @@
 # FixMyFaceTime 📞
-### Fix Group FaceTime and SharePlay on iOS 17.0+
+### Fix Group FaceTime and SharePlay on iOS 17.x
 
-FixMyFaceTime is a minimal rootless tweak that restores **Group FaceTime** and **SharePlay** on iOS 17.0+ *(tested on iOS 17.0)* by bumping a single HTTP header (`x-protocol-version`) during IDS registration.
+FixMyFaceTime is a minimal rootless tweak that restores **Group FaceTime** and **SharePlay** on iOS 17.x *(tested on iOS 17.0)* by bumping a single HTTP header (`x-protocol-version`) during IDS registration.
 
 ---
 
 ## Compatibility
 
-Supports **rootless jailbreaks** on iOS 17.0 and later. Tested on **iOS 17.0 with Dopamine**; iOS 17.0.1+ is untested.
+Supports **rootless jailbreaks** on iOS 17.x. Tested on **iOS 17.0 with Dopamine**; iOS 17.0.1+ is untested.
 
 | Service | Status |
 | --- | --- |
