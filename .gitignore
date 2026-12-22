@@ -1,0 +1,16 @@
+# Theos
+.theos/
+
+# Packages
+/packages/
+
+# Local
+.DS_Store
+**/.DS_Store
+*.swp
+*.swo
+
+# Temp
+*.log
+*.tmp
+*.bak
