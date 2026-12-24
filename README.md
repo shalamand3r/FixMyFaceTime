@@ -31,12 +31,12 @@ Download from **[Releases](https://github.com/shalamand3r/FixMyFaceTime/releases
 
 ## Install & Revert
 
-1. Install `FixMyFaceTime` and respring (or restart `identityservicesd`).
+1. Install `FixMyFaceTime`. It automatically restarts `identityservicesd` (if it still doesn't activate, do a **userspace reboot**; a regular respring only restarts SpringBoard).
 2. **Important:** Open **Settings → FaceTime**, turn it **off** for 5 seconds, and turn it back **on**. If it still doesn't work, sign out of FaceTime and sign back in.
 
 Installing alone doesn't update Apple's cached registration. Toggling FaceTime makes `identityservicesd` send a fresh `id-register` request with `x-protocol-version: 1850`.
 
-**To revert:** Uninstall, respring, then toggle **Settings → FaceTime** off for 5 seconds and back on to re-register with `1700`.
+**To revert:** Uninstall (which restarts `identityservicesd` automatically), then toggle **Settings → FaceTime** off for 5 seconds and back on to re-register with `1700`.
 
 ---
 

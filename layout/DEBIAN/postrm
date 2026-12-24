@@ -1,0 +1,12 @@
+#!/var/jb/bin/sh
+set -eu
+
+case "${1:-}" in
+    remove|purge)
+        # Restart identityservicesd so it runs without FixMyFaceTime.
+        killall -9 identityservicesd 2>/dev/null || true
+        echo "Removed. Toggle FaceTime off for 5 seconds and back on to revert."
+        ;;
+esac
+
+exit 0

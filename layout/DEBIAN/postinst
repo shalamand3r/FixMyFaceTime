@@ -1,0 +1,13 @@
+#!/var/jb/bin/sh
+set -eu
+
+[ "${1:-}" = configure ] || exit 0
+
+# Restart identityservicesd so FixMyFaceTime loads immediately.
+if killall -9 identityservicesd 2>/dev/null; then
+    echo "Installed. Restarted identityservicesd. Toggle FaceTime off for 5 seconds and back on."
+else
+    echo "Installed. Perform a userspace reboot, then toggle FaceTime off for 5 seconds and back on."
+fi
+
+exit 0
