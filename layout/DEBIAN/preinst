@@ -1,0 +1,20 @@
+#!/var/jb/bin/sh
+set -eu
+
+case "${1:-}" in
+    install|upgrade) ;;
+    *) exit 0 ;;
+esac
+
+# FixMyFaceTime has to load into identityservicesd, and these jailbreaks can't
+# inject into it. NathanLR also creates Dopamine's .installed_dopamine marker,
+# so look for each jailbreak's own files.
+if [ -e /var/jb/.installed_nathanlr ] || \
+   [ -e /System/Library/VideoCodecs/lib/hooks/generalhook.dylib ] || \
+   [ -e /var/jb/basebin/bootstrapd ]; then
+    echo "Error: FixMyFaceTime doesn't work on NathanLR or RootHide Bootstrap."
+    echo "They can't load tweaks into identityservicesd. Use Dopamine instead."
+    exit 1
+fi
+
+exit 0

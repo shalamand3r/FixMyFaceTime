@@ -1,14 +1,14 @@
 # FixMyFaceTime 📞
-### Fix Group FaceTime and SharePlay on iOS 17.x
+### Fix Group FaceTime, SharePlay, and Live Captions on iOS 17.x
 
-FixMyFaceTime is a minimal rootless tweak that restores **Group FaceTime** and **SharePlay** on iOS 17.x *(tested on iOS 17.0)* by bumping a single HTTP header (`x-protocol-version`) during IDS registration.
+FixMyFaceTime is a minimal rootless tweak that restores **Group FaceTime**, **SharePlay**, and **Live Captions** on iOS 17.x *(tested on iOS 17.0)* by bumping a single HTTP header (`x-protocol-version`) during IDS registration.
 
 ---
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="FixMyFaceTimeIconDark.png">
-    <img src="FixMyFaceTimeIconLight.png" width="280" alt="FixMyFaceTime icon" style="border-radius: 18px;">
+    <source media="(prefers-color-scheme: dark)" srcset="FixMyFaceTimeIconDark.webp">
+    <img src="FixMyFaceTimeIconLight.webp" width="280" alt="FixMyFaceTime icon" style="border-radius: 18px;">
   </picture>
 </p>
 
@@ -18,10 +18,13 @@ FixMyFaceTime is a minimal rootless tweak that restores **Group FaceTime** and *
 
 Supports **rootless jailbreaks** on iOS 17.x. Tested on **iOS 17.0 with Dopamine**; iOS 17.0.1+ is untested.
 
+> **NathanLR and RootHide Bootstrap:** not supported. They can't load tweaks into `identityservicesd`, so the package refuses to install on them.
+
 | Service | Status |
 | --- | --- |
 | Group FaceTime (outgoing & incoming) | Fixed |
 | SharePlay | Fixed |
+| Live Captions | Fixed |
 | FaceTime Handoff | Fixed |
 | 1-on-1 FaceTime / iMessage | Untouched |
 

@@ -2,6 +2,11 @@ TARGET := iphone:clang:16.5:17.0
 ARCHS = arm64e arm64
 THEOS_PACKAGE_SCHEME = rootless
 
+# Sign ad-hoc. Theos' default (ldid -S) leaves that flag out, and newer iPhones
+# on iOS 17 expect it, so the jailbreak has to add it when the tweak loads.
+TARGET_CODESIGN = codesign
+TARGET_CODESIGN_FLAGS = -f -s -
+
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = FixMyFaceTime
