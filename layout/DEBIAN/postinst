@@ -3,11 +3,11 @@ set -eu
 
 [ "${1:-}" = configure ] || exit 0
 
-# Restart identityservicesd so FixMyFaceTime loads immediately.
+# restart identityservicesd so fixmyfacetime loads immediately
 if killall -9 identityservicesd 2>/dev/null; then
-    echo "Installed. Restarted identityservicesd. Toggle FaceTime off for 5 seconds and back on."
+    echo "Installed. If FaceTime is on, you'll get a notification when it's patched, in about 10 seconds."
 else
-    echo "Installed. Perform a userspace reboot, then toggle FaceTime off for 5 seconds and back on."
+    echo "Installed. Perform a userspace reboot, then wait for the FaceTime notification."
 fi
 
 exit 0

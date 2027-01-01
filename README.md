@@ -35,9 +35,11 @@ Download from **[Releases](https://github.com/shalamand3r/FixMyFaceTime/releases
 ## Install & Revert
 
 1. Install `FixMyFaceTime`. It automatically restarts `identityservicesd` (if it still doesn't activate, do a **userspace reboot**; a regular respring only restarts SpringBoard).
-2. **Important:** Open **Settings → FaceTime**, turn it **off** for 5 seconds, and turn it back **on**. If it still doesn't work, sign out of FaceTime and sign back in.
+2. Wait for the **FaceTime Patched** notification, which usually takes about 10 seconds. The tweak does this by itself after each install, update, and full restart (once you've jailbroken and unlocked). A userspace reboot only does it again if it didn't work the first time.
 
-Installing alone doesn't update Apple's cached registration. Toggling FaceTime makes `identityservicesd` send a fresh `id-register` request with `x-protocol-version: 1850`.
+If you get **FaceTime Not Patched** instead, tap it to see why. Then open **Settings → FaceTime**, turn it **off** for 5 seconds, and turn it back **on**.
+
+Apple keeps the last registration it got, and after a reboot iOS can send the old `1700` one before the jailbreak is loaded. So the tweak asks `identityservicesd` for a fresh `id-register` request with `x-protocol-version: 1850`, without turning FaceTime off.
 
 **To revert:** Uninstall (which restarts `identityservicesd` automatically), then toggle **Settings → FaceTime** off for 5 seconds and back on to re-register with `1700`.
 
@@ -62,7 +64,11 @@ I didn't bisect the exact cutoff between `1701` and `1850`. `1850` is what iOS 1
 - Injects only into `identityservicesd` ([FixMyFaceTime.plist](FixMyFaceTime.plist))
 - Hooks `-[IDSRegistrationMessage additionalMessageHeaders]` (checks iOS 17, `@16@0:8` encoding, and `isKindOfClass:`)
 - Only bumps `x-protocol-version` when `0 < version < 1850` (keeps `NSString`/`NSNumber` type)
-- No logging, no file writes, no extra frameworks
+- Calls `-[IDSDAccount reregister]` once per install, update, or full restart, as soon as the FaceTime accounts, push token, and SIM are ready and there is internet. It stops quietly if FaceTime is off
+- Calls `-[IDSIDStatusQueryController removeCachedEntriesForService:]` for group calls right before that, which iOS also does when you turn FaceTime off
+- Adds a listener to `IDSRegistrationController` to hear how that went, and posts one notification through the `IDSFirewallNotificationCenter` that `identityservicesd` already has
+- Hooks `-[IDSFirewallNotificationCenter userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:]` so tapping a failed one shows the reason
+- No logging. Saves one small value so it only does this once
 
 ---
 
